@@ -6,7 +6,8 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 2500,
-    open: true
+    open: true,
+    proxy: { '/api': 'http://localhost:5000' }
   },
   build: {
     target: 'baseline-widely-available',

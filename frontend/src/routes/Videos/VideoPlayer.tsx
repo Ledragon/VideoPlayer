@@ -27,7 +27,7 @@ export const VideoPlayer = ({ videoId }: VideoPlayerProps) => {
         // preload: 'none',
         sources: [
           {
-            src: `http://localhost:5000/api/stream/transcode/${videoId}`,
+            src: `/api/stream/transcode/${videoId}`,
             type: 'video/mp4'
           }
         ],

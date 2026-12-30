@@ -16,8 +16,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg
 WORKDIR /app
 COPY --from=api /out .
 COPY --from=ui /ui/dist ./wwwroot
-ENV ASPNETCORE_HTTP_PORTS=5000
-ENV ConnectionStrings__Database="DataSource=/data/library.db"
-VOLUME /data
-EXPOSE 5000
+ENV ConnectionStrings__Database="DataSource=/library/Library.db"
+VOLUME /library
 ENTRYPOINT ["dotnet", "VideoPlayer.WebAPI.dll"]

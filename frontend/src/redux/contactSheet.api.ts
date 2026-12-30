@@ -1,12 +1,9 @@
-import {
-  EntityState,
-  createEntityAdapter,
-  createSelector
-} from '@reduxjs/toolkit';
+import { createEntityAdapter, createSelector, EntityState } from '@reduxjs/toolkit';
+
+import { ContactSheet } from '../models/ContactSheet';
 import { Tag } from '../models/Tag';
 import api from './api';
 import { RootState } from './configureStore';
-import { ContactSheet } from '../models/ContactSheet';
 
 // const entityAdapter = createEntityAdapter<ContactSheet>({
 //   selectId: (t) => t.id,
@@ -21,10 +18,10 @@ const contactSheetApi = api.injectEndpoints({
       query: (id) => ({ url: 'contactSheet', params: { videoId: id } }),
       providesTags: (result, error, arg) => {
         return [{ type: 'ContactSheets', id: arg }];
-      },
+      }
       // transformResponse: (response: ContactSheet) =>
       //   entityAdapter.setOne(initialState, response)
-    }),
+    })
     // addTag: builder.mutation<EntityState<Tag>, Tag>({
     //   query: (tag) => ({
     //     url: 'tags',

@@ -19,7 +19,8 @@ const thumbnailApi = api.injectEndpoints({
       query: (data) => ({
         url: 'thumbnails/generate',
         params: data,
-        method: 'GET'
+        method: 'GET',
+        timeout: 60000
       })
     }),
     addThumbnails: builder.mutation<void, Thumbnail[]>({

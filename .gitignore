@@ -300,3 +300,4 @@ _dll
 upgrade-assistant.clef
 *.sarif
 LibraryTest*
+Library.*

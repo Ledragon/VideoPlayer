@@ -48,11 +48,18 @@ namespace VideoPlayer.WebAPI.Controllers
       return await this._tagVideoUnitOfWork.UpdateVideo(video);
     }
 
-    [HttpPut("contactSheet")]
-    public async Task<ContactSheet> CreateContactSheet(Params toto)
+    [HttpGet("newContactSheet")]
+    public String NewContactSheet([FromQuery] Int32 videoId, [FromQuery] Int32 nRows, [FromQuery] Int32 nColumns)
     {
-      return await this._contactSheetService.CreateContactSheet(toto.VideoId, toto.NRows, toto.NCols);
+      return this._contactSheetService.NewContactSheet(videoId, nRows, nColumns);
     }
+
+    [HttpPut("contactSheet")]
+    public async Task CreateContactSheet(Params toto)
+    {
+      await this._contactSheetService.CreateContactSheet(toto.VideoId, toto.NRows, toto.NCols);
+    }
+
     [HttpPut("autoComplete")]
     public async Task AutoComplete()
     {

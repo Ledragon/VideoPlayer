@@ -52,7 +52,7 @@ const VideoEdtion = (props: PropType) => {
               }}
             />
           ) : null}
-          {contactSheet && !isLoading ? (
+          {/* {contactSheet && !isLoading ? (
             <Box
               sx={{
                 flexGrow: 1,
@@ -73,10 +73,10 @@ const VideoEdtion = (props: PropType) => {
             </Box>
           ) : (
             <></>
-          )}
+          )} */}
           {!contactSheet ? <Typography>No contact sheet</Typography> : <></>}
-          <Box sx={{ display: 'flex', flexGrow: 0, flexShrink: 0 }}>
-            <ContactSheetForm id={video.id} />
+          <Box sx={{ display: 'flex', flexGrow: 1, flexShrink: 0 }}>
+            <ContactSheetForm id={video.id} video={video} />
           </Box>
         </Box>
       </Box>

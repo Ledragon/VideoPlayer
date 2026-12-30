@@ -28,7 +28,10 @@ const videoApi = api.injectEndpoints({
         method: 'PUT',
         body: video
       }),
-      invalidatesTags: ['Videos', 'TagVideos']
+      invalidatesTags: (result) => {
+        console.log(result);
+        return ['Videos', 'TagVideos', 'ContactSheets'];
+      }
     }),
     autoCompleteLibrary: builder.mutation<string, void>({
       query: () => ({
@@ -37,11 +40,20 @@ const videoApi = api.injectEndpoints({
       }),
       invalidatesTags: ['Videos', 'ContactSheets', 'Thumbnails']
     }),
+    getNewContactSheetForVideo: builder.query<string, { videoId: number; nRows: number; nCols: number }>({
+      query: (params) => ({
+        url: 'videos/newContactSheet',
+        params: { ...params, nColumns: params.nCols },
+        timeout: 60000,
+        responseHandler: (response) => response.text()
+      })
+    }),
     createContactSheet: builder.mutation<void, { videoId: number; nRows: number; nCols: number }>({
       query: (params) => ({
         url: 'videos/contactSheet',
         method: 'PUT',
-        body: params
+        body: params,
+        timeout: 60000
       }),
       invalidatesTags: (a, b, c, d) => ['Videos', { type: 'ContactSheets', id: c.videoId }]
     }),
@@ -63,4 +75,11 @@ export const {
   selectEntities: getVideoDictionary
 } = entityAdapter.getSelectors<RootState>((state) => videoSelectors(state) ?? initialState);
 
-export const { useGetVideosQuery, useUpdateVideoMutation, useCreateContactSheetMutation, useAutoCompleteLibraryMutation, useMetadataQuery } = videoApi;
+export const {
+  useGetVideosQuery,
+  useLazyGetNewContactSheetForVideoQuery,
+  useUpdateVideoMutation,
+  useCreateContactSheetMutation,
+  useAutoCompleteLibraryMutation,
+  useMetadataQuery
+} = videoApi;
